@@ -1,4 +1,5 @@
 #include "pool.h"
+#include <stdlib.h>
 
 bool Pool_Init(GenericPool_t *pool, size_t item_size, size_t capacity, PoolIsActive isActive, PoolSetActive setActive) {
     if (!pool || item_size == 0 || capacity == 0 || !isActive || !setActive) return false;
@@ -11,7 +12,7 @@ bool Pool_Init(GenericPool_t *pool, size_t item_size, size_t capacity, PoolIsAct
 
     void *zero_item = calloc(1, item_size);
     if (!zero_item){
-        Pool_Destroy(&pool);
+        Pool_Destroy(pool);
         return false;
     }
 

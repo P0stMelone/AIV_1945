@@ -1,7 +1,11 @@
 #include "raylib.h"
 #include "renderer.h"
 #include "player.h"
+#include "bullet.h"
 
+#define PLAYER_BULLET_SPEED 250.0f
+#define PLAYER_BULLET_DAMAGE 25.0f
+#define PLAYER_SHOOT_COOLDOWN 0.25f
 
 int main(void)
 {
@@ -26,6 +30,16 @@ int main(void)
     Player_t player = {0};
     Player_Init(&player, (Vector2){BASE_SCREEN_WIDTH * 0.5f, GAMEPLAY_H * 0.8f});
 
+
+    //Pools
+    BulletPool_t bullets = {0};
+    if (!BulletPool_Init(&bullets, BULLET_POOL_CAPACITY)) {
+        BulletPool_Destroy(&bullets);
+        Renderer_Unload(&renderer);
+        CloseWindow();
+        return 1;
+    }
+
     // Main game loop
     while (!WindowShouldClose())
     {
@@ -34,17 +48,34 @@ int main(void)
         Renderer_UpdateLevel(&renderer, deltaTime);
         Player_Update(&player, deltaTime);
 
+        if (!player.controlDisabled && IsKeyDown(KEY_SPACE) && player.shootCooldown <= 0.0f){
+            Vector2 muzzlePos = (Vector2){
+                player.position.x,
+                player.position.y + player.height * 0.5f - 4.0f
+            };
+            Vector2 bulletVel = (Vector2){0.0f, -PLAYER_BULLET_SPEED};
+            Vector2 hitSize = (Vector2){BULLET_COLLISION_SIZE, BULLET_COLLISION_SIZE};
+
+            bool spawned = BulletPool_Spawn(&bullets, PLAYER_BULLET, muzzlePos, bulletVel, hitSize, PLAYER_BULLET_DAMAGE, SPR_BULLET);
+            if (spawned) player.shootCooldown = PLAYER_SHOOT_COOLDOWN;
+        }
+
+        BulletPool_Update(&bullets, deltaTime);
+
+
         // Draw
         BeginDrawing();
 
             ClearBackground(BLUE);
             Renderer_DrawLevel(&renderer);
+            BulletPool_Draw(&bullets, &renderer);
             Player_Draw(&player, &renderer);
 
         EndDrawing();
     }
 
     // De-Initialization
+    BulletPool_Destroy(&bullets);
     Renderer_Unload(&renderer);
     CloseWindow();        // Close window and OpenGL context
 
