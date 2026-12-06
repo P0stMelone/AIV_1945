@@ -1,8 +1,8 @@
 #include "raylib.h"
 #include "renderer.h"
+#include "player.h"
 
-#define BASE_SCREEN_WIDTH 640
-#define BASE_SCREEN_HEIGHT 480
+
 int main(void)
 {
     // Initialization
@@ -22,26 +22,31 @@ int main(void)
         return 1; // Failed to initialize renderer
     }
 
+    //Player Init
+    Player_t player = {0};
+    Player_Init(&player, (Vector2){BASE_SCREEN_WIDTH * 0.5f, GAMEPLAY_H * 0.8f});
+
     // Main game loop
     while (!WindowShouldClose())
     {
         float deltaTime = GetFrameTime();
         // Update
         Renderer_UpdateLevel(&renderer, deltaTime);
+        Player_Update(&player, deltaTime);
+
         // Draw
         BeginDrawing();
 
             ClearBackground(BLUE);
             Renderer_DrawLevel(&renderer);
+            Player_Draw(&player, &renderer);
 
         EndDrawing();
-        //----------------------------------------------------------------------------------
     }
 
     // De-Initialization
     Renderer_Unload(&renderer);
     CloseWindow();        // Close window and OpenGL context
-    //--------------------------------------------------------------------------------------
 
     return 0;
 }

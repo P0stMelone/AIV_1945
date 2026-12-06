@@ -4,10 +4,10 @@
 #include <stdbool.h>
 #include "raylib.h"
 
-#define GAME_SCREEN_HEIGHT 480
-#define GAME_SCREEN_WIDTH 640
+#define BASE_SCREEN_WIDTH 640
+#define BASE_SCREEN_HEIGHT 480
 #define GAME_HUD_HEIGHT 64
-#define GAMEPLAY_H (GAME_SCREEN_HEIGHT - GAME_HUD_HEIGHT)
+#define GAMEPLAY_H (BASE_SCREEN_HEIGHT - GAME_HUD_HEIGHT)
 
 #define SEA_TILE_SIZE 32
 #define MAX_ISLAND_PROPS 6
@@ -17,6 +17,9 @@ typedef enum SpriteId{
     SPR_ISLAND_0,
     SPR_ISLAND_1,
     SPR_ISLAND_2,
+    SPR_PLAYER_0,
+    SPR_PLAYER_1,
+    SPR_PLAYER_2,
     LAST
 } SpriteId_t;
 

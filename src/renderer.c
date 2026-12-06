@@ -20,6 +20,9 @@ static void Renderer_InitAtlasLayout(RendererSystem_t *r) {
     r->rects[SPR_ISLAND_0] = Renderer_MakeRect(103.0f, 499.0f, 64.0f, 64.0f);
     r->rects[SPR_ISLAND_1] = Renderer_MakeRect(168.0f, 499.0f, 64.0f, 64.0f);
     r->rects[SPR_ISLAND_2] = Renderer_MakeRect(233.0f, 499.0f, 64.0f, 64.0f);
+    r->rects[SPR_PLAYER_0] = Renderer_MakeRect(4.0f, 400.0f, 64.0f, 64.0f);
+    r->rects[SPR_PLAYER_1] = Renderer_MakeRect(70.0f, 400.0f, 64.0f, 64.0f);
+    r->rects[SPR_PLAYER_2] = Renderer_MakeRect(136.0f, 400.0f, 64.0f, 64.0f);
 }
 
 bool Renderer_Init(RendererSystem_t *r, const char *atlasPath, float scale) {
@@ -93,7 +96,7 @@ void Renderer_UpdateLevel(RendererSystem_t *r, float deltaTime) {
                 SpriteId_t randomChoice[3] = {SPR_ISLAND_0, SPR_ISLAND_1, SPR_ISLAND_2};
                 r->islands[i].active = true;
                 r->islands[i].sprite = randomChoice[GetRandomValue(0, 2)];
-                r->islands[i].x = (float)GetRandomValue(0, GAME_SCREEN_WIDTH - 32);
+                r->islands[i].x = (float)GetRandomValue(0, BASE_SCREEN_WIDTH - 32);
                 r->islands[i].y = -64.0f; // Start above the screen
                 r->islands[i].speed = scrollSpeed; // Random speed between 50 and 100
                 break;
@@ -117,7 +120,7 @@ void Renderer_DrawLevel(RendererSystem_t *r){
     Rectangle seaRect = Renderer_GetSpriteRect(r, SPR_SEA_TILE);
     float tileStep = (float)SEA_TILE_SIZE * r->scale;
     float PlayAreaHeightPx = (float)GAMEPLAY_H * r->scale;
-    float screenWidthPx = (float)GAME_SCREEN_WIDTH * r->scale;
+    float screenWidthPx = (float)BASE_SCREEN_WIDTH * r->scale;
     float ScrollOffsetPx = r->seaScrollY * r->scale;
 
     Vector2 origin = {0.0f, 0.0f};
