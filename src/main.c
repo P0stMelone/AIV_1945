@@ -51,7 +51,7 @@ int main(void)
         if (!player.controlDisabled && IsKeyDown(KEY_SPACE) && player.shootCooldown <= 0.0f){
             Vector2 muzzlePos = (Vector2){
                 player.position.x,
-                player.position.y + player.height * 0.5f - 4.0f
+                player.position.y - player.height * 0.5f + 10.0f
             };
             Vector2 bulletVel = (Vector2){0.0f, -PLAYER_BULLET_SPEED};
             Vector2 hitSize = (Vector2){BULLET_COLLISION_SIZE, BULLET_COLLISION_SIZE};
