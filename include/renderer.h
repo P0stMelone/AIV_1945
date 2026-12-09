@@ -21,6 +21,7 @@ typedef enum SpriteId{
     SPR_PLAYER_1,
     SPR_PLAYER_2,
     SPR_BULLET,
+    SPR_ENEMY_0,
     LAST
 } SpriteId_t;
 

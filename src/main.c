@@ -2,6 +2,7 @@
 #include "renderer.h"
 #include "player.h"
 #include "bullet.h"
+#include "enemy.h"
 
 #define PLAYER_BULLET_SPEED 250.0f
 #define PLAYER_BULLET_DAMAGE 25.0f
@@ -40,6 +41,15 @@ int main(void)
         return 1;
     }
 
+    EnemyPool_t enemies = {0};
+    if(!EnemyPool_Init(&enemies, ENEMY_POOL_SIZE, ENEMY_MIN_SPAWN_TIME, ENEMY_MAX_SPAWN_TIME)){
+        EnemyPool_Destroy(&enemies);
+        BulletPool_Destroy(&bullets);
+        Renderer_Unload(&renderer);
+        CloseWindow();
+        return 1;
+    }
+
     // Main game loop
     while (!WindowShouldClose())
     {
@@ -60,14 +70,15 @@ int main(void)
             if (spawned) player.shootCooldown = PLAYER_SHOOT_COOLDOWN;
         }
 
+        EnemyPool_Update(&enemies, &bullets, deltaTime);
         BulletPool_Update(&bullets, deltaTime);
-
 
         // Draw
         BeginDrawing();
 
             ClearBackground(BLUE);
             Renderer_DrawLevel(&renderer);
+            EnemyPool_Draw(&enemies, &renderer);
             BulletPool_Draw(&bullets, &renderer);
             Player_Draw(&player, &renderer);
 
@@ -75,6 +86,7 @@ int main(void)
     }
 
     // De-Initialization
+    EnemyPool_Destroy(&enemies);
     BulletPool_Destroy(&bullets);
     Renderer_Unload(&renderer);
     CloseWindow();        // Close window and OpenGL context
