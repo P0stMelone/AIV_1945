@@ -24,6 +24,8 @@ typedef struct Bullet{
     SpriteId_t sprite;
 } Bullet_t;
 
+
+
 typedef struct BulletPool{
     GenericPool_t pool;
 } BulletPool_t;
