@@ -92,8 +92,8 @@ int main(void)
             .enemyPool = &enemies,
             .bulletPool = &bullets,
             .score = &score,
-            .onVFX = NULL,
-            .vfxData = NULL
+            .onVFX = Vfx_OnCollision,
+            .vfxData = &vfx
         };
         Collision_Update(&collision);
 

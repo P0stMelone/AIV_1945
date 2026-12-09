@@ -40,7 +40,7 @@ bool VfxPool_Spawn(VfxPool_t *vp, VfxType_t type, Vector2 position){
     vfx->frame = 0;
     vfx->timer = 0.0f;
     vfx->frameTimer = VFX_TIME_BETWEEN_FRAME;
-    vfx->maxFrame = (type == VFX_DESTROY_FRAMES) ? VFX_DESTROY_FRAMES : VFX_HIT_FRAMES;
+    vfx->maxFrame = (type == VFX_TYPE_DESTROY) ? VFX_DESTROY_FRAMES : VFX_HIT_FRAMES;
     return type;
 }
 
@@ -88,7 +88,7 @@ void VfxPool_Draw(const VfxPool_t *vp, const RendererSystem_t *r){
     size_t capacity = Pool_Capacity(&vp->pool);
     for (size_t i = 0; i < capacity; ++i){
         const Vfx_t *vfx = (const Vfx_t*)Pool_Get(&vp->pool, i);
-        if(!vfx) continue;
+        if(!vfx || !vfx->active) continue;
 
         int frame = vfx->frame;
         if (frame < 0) frame = 0;

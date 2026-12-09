@@ -35,13 +35,13 @@ static void Renderer_InitAtlasLayout(RendererSystem_t *r) {
     r->rects[SPR_VFX_HIT_5] = Renderer_MakeRect(235.0f, 169.0f, 32.0f, 32.0f);
     
     //VFX destroy
-    r->rects[SPR_VFX_DESTROY_0] = Renderer_MakeRect(4.0f, 301.0f, 32.0f, 32.0f);
-    r->rects[SPR_VFX_DESTROY_1] = Renderer_MakeRect(70.0f, 301.0f, 32.0f, 32.0f);
-    r->rects[SPR_VFX_DESTROY_2] = Renderer_MakeRect(136.0f, 301.0f, 32.0f, 32.0f);
-    r->rects[SPR_VFX_DESTROY_3] = Renderer_MakeRect(202.0f, 301.0f, 32.0f, 32.0f);
-    r->rects[SPR_VFX_DESTROY_4] = Renderer_MakeRect(268.0f, 301.0f, 32.0f, 32.0f);
-    r->rects[SPR_VFX_DESTROY_5] = Renderer_MakeRect(334.0f, 301.0f, 32.0f, 32.0f);
-    r->rects[SPR_VFX_DESTROY_6] = Renderer_MakeRect(400.0f, 301.0f, 32.0f, 32.0f);
+    r->rects[SPR_VFX_DESTROY_0] = Renderer_MakeRect(4.0f, 301.0f, 64.0f, 64.0f);
+    r->rects[SPR_VFX_DESTROY_1] = Renderer_MakeRect(70.0f, 301.0f, 64.0f, 64.0f);
+    r->rects[SPR_VFX_DESTROY_2] = Renderer_MakeRect(136.0f, 301.0f, 64.0f, 64.0f);
+    r->rects[SPR_VFX_DESTROY_3] = Renderer_MakeRect(202.0f, 301.0f, 64.0f, 64.0f);
+    r->rects[SPR_VFX_DESTROY_4] = Renderer_MakeRect(268.0f, 301.0f, 64.0f, 64.0f);
+    r->rects[SPR_VFX_DESTROY_5] = Renderer_MakeRect(334.0f, 301.0f, 64.0f, 64.0f);
+    r->rects[SPR_VFX_DESTROY_6] = Renderer_MakeRect(400.0f, 301.0f, 64.0f, 64.0f);
 }
 
 bool Renderer_Init(RendererSystem_t *r, const char *atlasPath, float scale) {
