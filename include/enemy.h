@@ -1,3 +1,6 @@
+#ifndef ENEMY_H
+#define ENEMY_H
+
 #include <stdbool.h>
 #include <stddef.h>
 #include "raylib.h"
@@ -64,3 +67,5 @@ void EnemyPool_Draw(const EnemyPool_t *ep, const RendererSystem_t *r);
 
 int Enemy_ApplyDamage(EnemyPool_t *ep, Enemy_t *e, float amount);
 Rectangle Enemy_GetHitbox(const Enemy_t *e);
+
+#endif // ENEMY_H
