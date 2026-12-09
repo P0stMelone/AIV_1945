@@ -5,6 +5,7 @@
 #include "enemy.h"
 #include "collision.h"
 #include "vfx.h"
+#include "ui.h"
 
 #define PLAYER_BULLET_SPEED 250.0f
 #define PLAYER_BULLET_DAMAGE 25.0f
@@ -62,6 +63,11 @@ int main(void)
         return 1;
     }
 
+    UiSystem_t ui = {0};
+    if (!Ui_Init(&ui, "resources/bottom.png")){
+        return 1;
+    }
+
     int score = 0;
 
     // Main game loop
@@ -108,6 +114,7 @@ int main(void)
             BulletPool_Draw(&bullets, &renderer);
             Player_Draw(&player, &renderer);
             VfxPool_Draw(&vfx, &renderer);
+            Ui_Draw(&ui, &renderer, &player, score);
 
             DrawText(TextFormat("SCORE %d", score), 12, 12, 20, WHITE);
             DrawText(TextFormat("Energy %.f", player.energy), 12, 36, 20, WHITE);
@@ -120,6 +127,7 @@ int main(void)
     EnemyPool_Destroy(&enemies);
     BulletPool_Destroy(&bullets);
     Renderer_Unload(&renderer);
+    Ui_Unload(&ui);
     CloseWindow();        // Close window and OpenGL context
 
     return 0;

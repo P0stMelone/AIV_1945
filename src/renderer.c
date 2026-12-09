@@ -42,6 +42,9 @@ static void Renderer_InitAtlasLayout(RendererSystem_t *r) {
     r->rects[SPR_VFX_DESTROY_4] = Renderer_MakeRect(268.0f, 301.0f, 64.0f, 64.0f);
     r->rects[SPR_VFX_DESTROY_5] = Renderer_MakeRect(334.0f, 301.0f, 64.0f, 64.0f);
     r->rects[SPR_VFX_DESTROY_6] = Renderer_MakeRect(400.0f, 301.0f, 64.0f, 64.0f);
+    
+    r->rects[SPR_LIFE] = Renderer_MakeRect(136.0f, 202.0f, 32.0f, 32.0f);
+
 }
 
 bool Renderer_Init(RendererSystem_t *r, const char *atlasPath, float scale) {

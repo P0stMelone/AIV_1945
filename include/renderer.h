@@ -39,6 +39,8 @@ typedef enum SpriteId{
     SPR_VFX_DESTROY_4,
     SPR_VFX_DESTROY_5,
     SPR_VFX_DESTROY_6,
+
+    SPR_LIFE,
     LAST
 } SpriteId_t;
 
