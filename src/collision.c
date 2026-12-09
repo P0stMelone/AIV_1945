@@ -113,6 +113,7 @@ void Collision_Update(Collision_t *gameData){
                 if (Bullet_GetCollisionTag(b2) == COLL_TAG_ENEMY_BULLET){
                     if (CheckCollisionRecs(rect1, Bullet_GetHitbox(b2))){
                         CollisionHandle_BulletVsBullet(gameData, b1, b2);
+                        break;
                     }
                 }
             }

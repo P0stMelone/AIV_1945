@@ -4,6 +4,7 @@
 #include "bullet.h"
 #include "enemy.h"
 #include "collision.h"
+#include "vfx.h"
 
 #define PLAYER_BULLET_SPEED 250.0f
 #define PLAYER_BULLET_DAMAGE 25.0f
@@ -51,6 +52,16 @@ int main(void)
         return 1;
     }
 
+    VfxPool_t vfx = {0};
+    if (!VfxPool_Init(&vfx, VFX_POOL_CAPACITY)){
+        VfxPool_Destroy(&vfx);
+        EnemyPool_Destroy(&enemies);
+        BulletPool_Destroy(&bullets);
+        Renderer_Unload(&renderer);
+        CloseWindow();
+        return 1;
+    }
+
     int score = 0;
 
     // Main game loop
@@ -86,6 +97,8 @@ int main(void)
         };
         Collision_Update(&collision);
 
+        VfxPool_Update(&vfx, deltaTime);
+
         // Draw
         BeginDrawing();
 
@@ -94,6 +107,7 @@ int main(void)
             EnemyPool_Draw(&enemies, &renderer);
             BulletPool_Draw(&bullets, &renderer);
             Player_Draw(&player, &renderer);
+            VfxPool_Draw(&vfx, &renderer);
 
             DrawText(TextFormat("SCORE %d", score), 12, 12, 20, WHITE);
             DrawText(TextFormat("Energy %.f", player.energy), 12, 36, 20, WHITE);
@@ -102,6 +116,7 @@ int main(void)
     }
 
     // De-Initialization
+    VfxPool_Destroy(&vfx);
     EnemyPool_Destroy(&enemies);
     BulletPool_Destroy(&bullets);
     Renderer_Unload(&renderer);

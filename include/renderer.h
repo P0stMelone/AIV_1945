@@ -22,6 +22,23 @@ typedef enum SpriteId{
     SPR_PLAYER_2,
     SPR_BULLET,
     SPR_ENEMY_0,
+
+    //VFX hit
+    SPR_VFX_HIT_0,
+    SPR_VFX_HIT_1,
+    SPR_VFX_HIT_2,
+    SPR_VFX_HIT_3,
+    SPR_VFX_HIT_4,
+    SPR_VFX_HIT_5,
+
+    //VFX Destroy
+    SPR_VFX_DESTROY_0,
+    SPR_VFX_DESTROY_1,
+    SPR_VFX_DESTROY_2,
+    SPR_VFX_DESTROY_3,
+    SPR_VFX_DESTROY_4,
+    SPR_VFX_DESTROY_5,
+    SPR_VFX_DESTROY_6,
     LAST
 } SpriteId_t;
 
