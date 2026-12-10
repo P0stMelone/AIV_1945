@@ -45,7 +45,8 @@ AIV_1945/
 ├── tests/            # Unit test suite with Clove-Unit
 ├── resources/        # Texture atlases, UI graphics, and audio files
 ├── lib/              # Raylib libraries and DLLs
-└── CMakeLists.txt    # Build configuration for the game and tests```
+└── CMakeLists.txt    # Build configuration for the game and tests
+```
 
 ## Conventions and Design Choices
 
@@ -57,7 +58,7 @@ AIV_1945/
 
     - Unit Testing: Some module or bugfix include dedicated tests in tests/test_main.c verifying both edge cases (NULL parameters, 0 capacity) and nominal behavior.
 
-##️ Build and Run (CMake)
+## Build and Run (CMake)
 Prerequisites
 
     - C Compiler (MSVC / Visual Studio Build Tools on Windows, GCC, or Clang)
