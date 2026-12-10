@@ -1,5 +1,6 @@
 #include "pool.h"
 #include "player.h"
+#include "bullet.h"
 
 #define NOGDI
 #define NOUSER
@@ -154,5 +155,39 @@ CLOVE_TEST(PLAYER_DAMAGE_Lose_Life){
     CLOVE_FLOAT_EQ(100.0f, p.energy);
     CLOVE_IS_TRUE(p.controlDisabled);
 }
+
+// Bullet Tests (BulletPool_t)
+
+CLOVE_TEST(BULLET_INIT_FAIL_Missing_Capacity){
+    BulletPool_t bp = {0};
+    CLOVE_IS_FALSE(BulletPool_Init(&bp, 0));
+}
+
+CLOVE_TEST(BULLET_INIT_SUCC_Init_BulletPool){
+    BulletPool_t bp = {0};
+    CLOVE_IS_TRUE(BulletPool_Init(&bp, 8));
+    CLOVE_ULLONG_EQ(8, Pool_Capacity(&bp.pool));
+    BulletPool_Destroy(&bp);    
+}
+
+CLOVE_TEST(BULLET_UPDATE_Move_And_OutOfBounds_Release){
+    BulletPool_t bp = {0};
+    CLOVE_IS_TRUE(BulletPool_Init(&bp, 8));
+    CLOVE_IS_TRUE(BulletPool_Spawn(&bp, PLAYER_BULLET, (Vector2){50.0f, 100.0f},
+        (Vector2){0.0f, -200.0f}, (Vector2){8.0f, 8.0f}, 1.0f, SPR_BULLET));
+    printf("Spawned Bullet\n");
+
+    BulletPool_Update(&bp, 0.1f);
+    Bullet_t *b = (Bullet_t*)Pool_Get(&bp.pool, 0);
+    CLOVE_FLOAT_EQ(80.0f, b->position.y);
+    printf("Bullet moved\n");
+    
+    BulletPool_Update(&bp, 10.0f);
+    CLOVE_ULLONG_EQ(0, Pool_ActiveCount(&bp.pool));
+    printf("Bullet Released\n");
+
+    BulletPool_Destroy(&bp);
+}
+
 
 CLOVE_RUNNER()
