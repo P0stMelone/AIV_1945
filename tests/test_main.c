@@ -1,6 +1,7 @@
 #include "pool.h"
 #include "player.h"
 #include "bullet.h"
+#include "enemy.h"
 
 #define NOGDI
 #define NOUSER
@@ -175,19 +176,33 @@ CLOVE_TEST(BULLET_UPDATE_Move_And_OutOfBounds_Release){
     CLOVE_IS_TRUE(BulletPool_Init(&bp, 8));
     CLOVE_IS_TRUE(BulletPool_Spawn(&bp, PLAYER_BULLET, (Vector2){50.0f, 100.0f},
         (Vector2){0.0f, -200.0f}, (Vector2){8.0f, 8.0f}, 1.0f, SPR_BULLET));
-    printf("Spawned Bullet\n");
 
     BulletPool_Update(&bp, 0.1f);
     Bullet_t *b = (Bullet_t*)Pool_Get(&bp.pool, 0);
     CLOVE_FLOAT_EQ(80.0f, b->position.y);
-    printf("Bullet moved\n");
     
     BulletPool_Update(&bp, 10.0f);
     CLOVE_ULLONG_EQ(0, Pool_ActiveCount(&bp.pool));
-    printf("Bullet Released\n");
 
     BulletPool_Destroy(&bp);
 }
 
+// Enemy tests (EnemyPool_t)
+// Not testing the init is always the pool test
+
+CLOVE_TEST(ENEMY_Kill_Return_Score){
+    EnemyPool_t ep = {0};
+    CLOVE_IS_TRUE(EnemyPool_Init(&ep, 4, 1.0f, 2.0f));
+    CLOVE_IS_TRUE(EnemyPool_Spawn(&ep, ENEMY_TYPE_BASE, 100.0f, 50.0f));
+
+    Enemy_t *e = (Enemy_t*)Pool_Get(&ep.pool, 0);
+    CLOVE_INT_EQ(0, Enemy_ApplyDamage(&ep, e, 10.0f));
+    CLOVE_IS_TRUE(e->active);
+
+    CLOVE_INT_EQ(20, Enemy_ApplyDamage(&ep, e, 100.0f));
+    CLOVE_IS_FALSE(e->active);
+
+    EnemyPool_Destroy(&ep);
+}
 
 CLOVE_RUNNER()
