@@ -71,13 +71,13 @@ Prerequisites
 
 From the project root directory:
 
-### 1. Generate build files
+#### 1. Generate build files
 `cmake -B .\build`
 
-### 2. Build the main executable
+#### 2. Build the main executable
 `cmake --build .\build\ --target 1945`
 
-### 3. Launch the game
+#### 3. Launch the game
 `.\build\Debug\1945.exe`
 
 ## Building and Running Unit Tests
@@ -85,18 +85,18 @@ From the project root directory:
 The CMakeLists.txt includes a separate target (1945_tests) that compiles all engine modules excluding src/main.c:
 PowerShell
 
-### 1. Generate build files
+#### 1. Generate build files
 `cmake -B .\build`
 
-### 2. Build the test suite
+#### 2. Build the test suite
 `cmake --build .\build\ --target 1945_tests`
 
-### 3. Run the tests from the terminal
+#### 3. Run the tests from the terminal
 `.\build\Debug\1945_tests.exe`
 
 ## Showcase
 
-You can find a brief video of the game here: 
+You can find a brief video of the game and the tests [here](https://youtu.be/6zofOMdseM8)
 
 ## Special Thanks
 
