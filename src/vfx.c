@@ -41,7 +41,7 @@ bool VfxPool_Spawn(VfxPool_t *vp, VfxType_t type, Vector2 position){
     vfx->timer = 0.0f;
     vfx->frameTimer = VFX_TIME_BETWEEN_FRAME;
     vfx->maxFrame = (type == VFX_TYPE_DESTROY) ? VFX_DESTROY_FRAMES : VFX_HIT_FRAMES;
-    return type;
+    return true;
 }
 
 void VfxPool_Update(VfxPool_t *vp, float deltaTime){

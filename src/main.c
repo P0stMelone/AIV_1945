@@ -6,10 +6,24 @@
 #include "collision.h"
 #include "vfx.h"
 #include "ui.h"
+#include "sfx.h"
 
 #define PLAYER_BULLET_SPEED 250.0f
 #define PLAYER_BULLET_DAMAGE 25.0f
 #define PLAYER_SHOOT_COOLDOWN 0.25f
+
+static SfxSystem_t *sfxWrapper = NULL;
+
+static void OnCollisionEvent(void *data, int vfxType, Vector2 position){
+    Vfx_OnCollision(data, vfxType, position);
+
+    if (vfxType == COLL_VFX_DESTROY){
+        Sfx_Play(sfxWrapper, SFX_TYPE_DESTROY);
+    }
+    else {
+        Sfx_Play(sfxWrapper, SFX_TYPE_BULLET);
+    }
+}
 
 int main(void)
 {
@@ -29,6 +43,13 @@ int main(void)
         CloseWindow();
         return 1; // Failed to initialize renderer
     }
+
+    SfxSystem_t sfx = {0};
+    if (!Sfx_Init(&sfx, "resources/audio/background.mp3", "resources/audio/snd_explosion1.wav", "resources/audio/snd_explosion2.wav")){
+        TraceLog(LOG_WARNING, "Audio initialization failed");
+    }
+    Sfx_StartMusic(&sfx);
+    sfxWrapper = &sfx;
 
     //Player Init
     Player_t player = {0};
@@ -65,6 +86,11 @@ int main(void)
 
     UiSystem_t ui = {0};
     if (!Ui_Init(&ui, "resources/bottom.png")){
+        VfxPool_Destroy(&vfx);
+        EnemyPool_Destroy(&enemies);
+        BulletPool_Destroy(&bullets);
+        Renderer_Unload(&renderer);
+        CloseWindow();
         return 1;
     }
 
@@ -98,12 +124,13 @@ int main(void)
             .enemyPool = &enemies,
             .bulletPool = &bullets,
             .score = &score,
-            .onVFX = Vfx_OnCollision,
+            .onVFX = OnCollisionEvent,
             .vfxData = &vfx
         };
         Collision_Update(&collision);
 
         VfxPool_Update(&vfx, deltaTime);
+        Sfx_Update(&sfx);
 
         // Draw
         BeginDrawing();
@@ -125,6 +152,7 @@ int main(void)
     BulletPool_Destroy(&bullets);
     Renderer_Unload(&renderer);
     Ui_Unload(&ui);
+    Sfx_Unload(&sfx);
     CloseWindow();        // Close window and OpenGL context
 
     return 0;
