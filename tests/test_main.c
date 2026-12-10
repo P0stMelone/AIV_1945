@@ -2,6 +2,7 @@
 #include "player.h"
 #include "bullet.h"
 #include "enemy.h"
+#include "collision.h"
 
 #define NOGDI
 #define NOUSER
@@ -34,6 +35,17 @@ static void Dummy_SetActive(void *item, bool active){
 
 static bool CreateDummyPool(GenericPool_t *pool, size_t capacity){
     return Pool_Init(pool, sizeof(DummyItem_t), capacity, Dummy_IsActive, Dummy_SetActive);
+}
+
+static int vfxCall = 0;
+static int sVfxType = -1;
+
+static bool SOnVfx(void *data, int vfxType, Vector2 position){
+    (void)data;
+    (void)position;
+    vfxCall++;
+    sVfxType = vfxType;
+    return true;
 }
 
 
@@ -203,6 +215,30 @@ CLOVE_TEST(ENEMY_Kill_Return_Score){
     CLOVE_IS_FALSE(e->active);
 
     EnemyPool_Destroy(&ep);
+}
+
+// Collision test (Collision_Update)
+
+CLOVE_TEST(COLLISION_Enemy_Vs_Player){
+    Player_t player = {0};
+    BulletPool_t bp = {0};
+    EnemyPool_t ep = {0};
+    Player_Init(&player, (Vector2){150.0f, 150.0f});
+    EnemyPool_Init(&ep, 4, 1.0f, 4.0f);
+    BulletPool_Init(&bp, 4);
+    EnemyPool_Spawn(&ep, ENEMY_TYPE_BASE, 150.0f, 150.0f);
+
+    int score = 0;
+    Collision_t coll = {&player, &ep, &bp, &score, SOnVfx, NULL};
+    Collision_Update(&coll);
+
+    CLOVE_FLOAT_EQ(85.0f, player.energy);
+    CLOVE_ULLONG_EQ(0, Pool_ActiveCount(&ep.pool));
+    CLOVE_INT_EQ(1, vfxCall);
+    CLOVE_INT_EQ(COLL_VFX_DESTROY, sVfxType);
+
+    EnemyPool_Destroy(&ep);
+    BulletPool_Destroy(&bp);
 }
 
 CLOVE_RUNNER()
