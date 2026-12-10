@@ -46,6 +46,12 @@ static void Player_UpdateAnimation(Player_t *p, float deltaTime) {
 }
 
 static void Player_UpdateHitState(Player_t *p, float deltaTime) {
+    if (p->lives <= 0){
+        p->visible = false;
+        p->controlDisabled = true;
+        return;
+    }
+    
     if (!p->controlDisabled){
         p->visible = true;
         p->blinkTimer = 0.0f;

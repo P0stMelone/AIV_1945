@@ -25,6 +25,14 @@ static void OnCollisionEvent(void *data, int vfxType, Vector2 position){
     }
 }
 
+static void DrawGameOver(int screenW, int screenH){
+    const char *text = "GAME OVER";
+    const int fontSize = 48;
+    int textW = MeasureText(text, fontSize);
+
+    DrawText(text, (screenW - textW) * 0.5f, (screenH - fontSize) * 0.5f, fontSize, BLACK);
+}
+
 int main(void)
 {
     // Initialization
@@ -95,12 +103,29 @@ int main(void)
     }
 
     int score = 0;
+    bool isGameOver = false;
+    float gameOverTimer = 0.0f;
 
     // Main game loop
     while (!WindowShouldClose())
     {
         float deltaTime = GetFrameTime();
         // Update
+
+        if (!isGameOver && player.lives <= 0){
+            isGameOver = true;
+            player.visible = false;
+            player.controlDisabled = true;
+            gameOverTimer = 0.0f;
+        }
+
+        if (isGameOver){
+            gameOverTimer += deltaTime;
+            if(gameOverTimer >= 5.0f){
+                break;
+            }
+        }
+
         Renderer_UpdateLevel(&renderer, deltaTime);
         Player_Update(&player, deltaTime);
 
@@ -139,10 +164,14 @@ int main(void)
             Renderer_DrawLevel(&renderer);
             EnemyPool_Draw(&enemies, &renderer);
             BulletPool_Draw(&bullets, &renderer);
-            Player_Draw(&player, &renderer);
+            if (!isGameOver){
+                Player_Draw(&player, &renderer);
+            }
             VfxPool_Draw(&vfx, &renderer);
             Ui_Draw(&ui, &renderer, &player, score);
-
+            if (isGameOver){
+                DrawGameOver(screenWidth, screenHeight);
+            }
         EndDrawing();
     }
 
