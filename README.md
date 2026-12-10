@@ -100,6 +100,6 @@ You can find a brief video of the game here:
 
 ## Special Thanks
 
-    Clove-Unit: A special thanks to fdefelici for creating [Clove-Unit](https://github.com/fdefelici/clove-unit), the single-header C library used to write and run the project's entire unit test suite. 
+Clove-Unit: A special thanks to fdefelici for creating [Clove-Unit](https://github.com/fdefelici/clove-unit), the single-header C library used to write and run the project's entire unit test suite. 
 
-    Raylib: Thanks to Ramon Santamaria and the Raylib community for the simple and powerful framework this game runs on.
+Raylib: Thanks to Ramon Santamaria and the Raylib community for the simple and powerful framework this game runs on.
