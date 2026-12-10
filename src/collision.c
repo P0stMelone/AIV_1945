@@ -15,7 +15,10 @@ static void CollisionHandle_EnemyVsPlayer(Collision_t *game, Enemy_t *e){
     if (!game || !game->player || !e || !e->active) return;
     if (game->player->controlDisabled) return;
 
+    Vector2 enemyPos = e->position;
     Player_ApplyDamage(game->player, e->damage);
+    Pool_Release(&game->enemyPool->pool, e);
+    Collision_SpawnVfx(game, COLL_VFX_DESTROY, enemyPos);
 }
 
 static void CollisionHandle_EnemyBulletVsPlayer(Collision_t *game, Bullet_t *eb){
