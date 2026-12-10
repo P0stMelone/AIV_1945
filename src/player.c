@@ -100,8 +100,8 @@ static void Player_BoundsClamp(Player_t *p){
     if (p->position.y < halfHeight){
         p->position.y = halfHeight;
     }
-    else if (p->position.y > (float)BASE_SCREEN_HEIGHT - halfHeight){
-        p->position.y = (float)BASE_SCREEN_HEIGHT - halfHeight;
+    else if (p->position.y > (float)GAMEPLAY_H - halfHeight){
+        p->position.y = (float)GAMEPLAY_H - halfHeight;
     }
 }
 
