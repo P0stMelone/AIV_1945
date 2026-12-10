@@ -1,10 +1,13 @@
+#include "pool.h"
+#include "player.h"
+
+#define NOGDI
+#define NOUSER
 #define CLOVE_SUITE_NAME AIV1945
 #define CLOVE_IMPLEMENTATION
 #include "clove-unit.h"
 
-#include "pool.h"
-
-// Pool test (GenericPool_t)
+// Pool tests (GenericPool_t)
 
 typedef struct DummyItem {
     bool active;
@@ -115,5 +118,41 @@ CLOVE_TEST(POOL_OPERATION_Release){
     Pool_Destroy(&pool);
 }
 
+// Player tests (Player_t)
+
+CLOVE_TEST(PLAYER_INIT_SUCC_Default){
+    Player_t p = {0};
+    Player_Init(&p, (Vector2){100.0f, 200.0f});
+
+    CLOVE_FLOAT_EQ(100.0f, p.position.x);
+    CLOVE_FLOAT_EQ(200.0f, p.position.y);
+    CLOVE_INT_EQ(3, p.lives);
+    CLOVE_FLOAT_EQ(100.0f, p.energy);
+    CLOVE_FLOAT_EQ(100.0f, p.maxEnergy);
+    CLOVE_IS_TRUE(p.visible);
+    CLOVE_IS_FALSE(p.controlDisabled);
+}
+
+CLOVE_TEST(PLAYER_DAMAGE_Lose_Energy){
+    Player_t p = {0};
+    Player_Init(&p, (Vector2){100.0f, 200.0f});
+
+    Player_ApplyDamage(&p, 40.0f);
+    
+    CLOVE_FLOAT_EQ(60.0f, p.energy);
+    CLOVE_INT_EQ(3, p.lives);
+    CLOVE_IS_FALSE(p.controlDisabled);
+}
+
+CLOVE_TEST(PLAYER_DAMAGE_Lose_Life){
+    Player_t p = {0};
+    Player_Init(&p, (Vector2){100.0f, 200.0f});
+
+    Player_ApplyDamage(&p, 100.0f);
+    
+    CLOVE_INT_EQ(2, p.lives);
+    CLOVE_FLOAT_EQ(100.0f, p.energy);
+    CLOVE_IS_TRUE(p.controlDisabled);
+}
 
 CLOVE_RUNNER()
