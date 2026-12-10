@@ -11,12 +11,12 @@ typedef struct DummyItem {
     int value;
 } DummyItem_t;
 
-bool Dummy_IsActive(const void *item){
+static bool Dummy_IsActive(const void *item){
     const DummyItem_t *d = (const DummyItem_t*)item;
     return d && d->active;
 }
 
-void Dummy_SetActive(void *item, bool active){
+static void Dummy_SetActive(void *item, bool active){
     DummyItem_t *d = (DummyItem_t*)item;
     if (!d) return;
     if (!active){
@@ -26,6 +26,12 @@ void Dummy_SetActive(void *item, bool active){
         d->active = true;
     }
 }
+
+static bool CreateDummyPool(GenericPool_t *pool, size_t capacity){
+    return Pool_Init(pool, sizeof(DummyItem_t), capacity, Dummy_IsActive, Dummy_SetActive);
+}
+
+
 
 CLOVE_TEST(POOL_INIT_FAIL_Missing_Pool){
     GenericPool_t pool = {0};
@@ -54,7 +60,7 @@ CLOVE_TEST(POOL_INIT_FAIL_Missing_function){
 CLOVE_TEST(POOL_INIT_SUCC_Init_Pool){
     GenericPool_t pool = {0};
 
-    CLOVE_IS_TRUE(Pool_Init(&pool, sizeof(DummyItem_t), 4, Dummy_IsActive, Dummy_SetActive));
+    CLOVE_IS_TRUE(CreateDummyPool(&pool, 4));
     
     Pool_Destroy(&pool);
 }
@@ -62,21 +68,52 @@ CLOVE_TEST(POOL_INIT_SUCC_Init_Pool){
 CLOVE_TEST(POOL_INIT_SUCC_Compare_Capacity){
     GenericPool_t pool = {0};
 
-    CLOVE_IS_TRUE(Pool_Init(&pool, sizeof(DummyItem_t), 4, Dummy_IsActive, Dummy_SetActive));
+    CLOVE_IS_TRUE(CreateDummyPool(&pool, 4));
     CLOVE_ULLONG_EQ(4, Pool_Capacity(&pool));
     
     Pool_Destroy(&pool);
 }
+
 CLOVE_TEST(POOL_INIT_SUCC_Compare_Active_Count){
     GenericPool_t pool = {0};
 
-    CLOVE_IS_TRUE(Pool_Init(&pool, sizeof(DummyItem_t), 4, Dummy_IsActive, Dummy_SetActive));
+    CLOVE_IS_TRUE(CreateDummyPool(&pool, 4));
     CLOVE_ULLONG_EQ(0, Pool_ActiveCount(&pool));
     
     Pool_Destroy(&pool);
 }
 
+CLOVE_TEST(POOL_OPERATION_Acquire){
+    GenericPool_t pool = {0};
+    CLOVE_IS_TRUE(CreateDummyPool(&pool, 2));
 
+    DummyItem_t *a = (DummyItem_t*)Pool_Acquire(&pool);
+    DummyItem_t *b = (DummyItem_t*)Pool_Acquire(&pool);
+    DummyItem_t *c = (DummyItem_t*)Pool_Acquire(&pool);
+
+    CLOVE_NOT_NULL(a);
+    CLOVE_NOT_NULL(b);
+    CLOVE_NULL(c);
+
+    CLOVE_ULLONG_EQ(2, Pool_ActiveCount(&pool));
+
+    Pool_Destroy(&pool);
+}
+
+CLOVE_TEST(POOL_OPERATION_Release){
+    GenericPool_t pool = {0};
+    CLOVE_IS_TRUE(CreateDummyPool(&pool, 2));
+
+    DummyItem_t *a = (DummyItem_t*)Pool_Acquire(&pool);
+    DummyItem_t *b = (DummyItem_t*)Pool_Acquire(&pool);
+    CLOVE_NOT_NULL(a);
+    CLOVE_NOT_NULL(b);
+
+    Pool_Release(&pool, a);
+    CLOVE_ULLONG_EQ(1, Pool_ActiveCount(&pool));
+
+    Pool_Destroy(&pool);
+}
 
 
 CLOVE_RUNNER()
