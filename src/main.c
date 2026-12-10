@@ -116,9 +116,6 @@ int main(void)
             VfxPool_Draw(&vfx, &renderer);
             Ui_Draw(&ui, &renderer, &player, score);
 
-            DrawText(TextFormat("SCORE %d", score), 12, 12, 20, WHITE);
-            DrawText(TextFormat("Energy %.f", player.energy), 12, 36, 20, WHITE);
-
         EndDrawing();
     }
 

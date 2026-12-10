@@ -15,9 +15,9 @@ bool Ui_Init(UiSystem_t *ui, const char *uiTexturePath){
     if (ui->texture.id == 0) return false;
 
     ui->layout = (HudLayout_t){
-        .energyBar = { 16.0, (float)GAMEPLAY_H + 34.0f, 148.0f, 12.0f},
-        .livesStartPos = { 24.0f, (float)GAMEPLAY_H + 17.0f},
-        .lifeIconScale = 0.32f,
+        .energyBar = { 12.0, (float)GAMEPLAY_H + 38.0f, 126.0f, 8.0f},
+        .livesStartPos = { 24.0f, (float)GAMEPLAY_H + 24.0f},
+        .lifeIconScale = 0.75f,
         .lifeIconSpacing = 24.0f,
         .scorePos = { 215.0f, (float)GAMEPLAY_H + 34.0f},
         .scoreFontSize = 18
@@ -51,6 +51,15 @@ void Ui_Draw(const UiSystem_t *ui, const RendererSystem_t *r, const Player_t *p,
         (float)GAME_HUD_HEIGHT * scale
     };
     DrawTexturePro(ui->texture, rect, destination, (Vector2){0.0f,0.0f}, 0.0f, WHITE);
+
+    int lives = (p->lives > 0) ? p->lives : 0;
+    for (int i = 0; i < lives; ++i){
+        Vector2 lifePos = {
+            layout->livesStartPos.x + (float)i * layout->lifeIconSpacing,
+            layout->livesStartPos.y
+        };
+        Renderer_DrawSprite(r, SPR_LIFE, lifePos, layout->lifeIconScale, 0.0f, WHITE);
+    }
 
     float maxE = (p->maxEnergy > 0.0f) ? p->maxEnergy : 100.0f;
     float currentE = Clamp01(p->energy / maxE);
